@@ -6,7 +6,7 @@ A 60 Hz IIR notch filter taken from a MATLAB reference model to a fixed-point Sy
 
 **Recorded lab result: 2,000 samples checked · 0 mismatches · 0 LSB maximum error.**
 
-Developed by **Bryan Heraz** for COMPE 572 at San Diego State University, using the instructor-provided agent framework. Includes a **60 Hz + 120 Hz cascade extension** with reference vectors and a separate testbench.
+Includes a **60 Hz + 120 Hz cascade extension** with reference vectors and a separate testbench.
 
 [RTL design](rtl/notch_iir_df1.sv) · [Testbench](tb/tb_top.sv) · [Verification evidence](docs/verification.md) · [Original lab report](docs/final_report.md)
 
