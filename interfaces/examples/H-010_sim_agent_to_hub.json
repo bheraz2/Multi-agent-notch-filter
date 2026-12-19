@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-010",
+  "reply_to": "H-009",
+  "run_id": "run-20261028-234805",
+  "iteration": 2,
+  "timestamp": "2026-10-29T06:48:06+00:00",
+  "from": "sim_agent",
+  "to": "hub",
+  "type": "result",
+  "status": "done",
+  "summary": "PASS: 2000/2000 bit-exact",
+  "inputs": [
+    {
+      "path": "rtl/notch_iir_df1.sv",
+      "sha256": "8f180ebee6876c46437c1e6dd4aec848f731de53499000be1157b872eb8b4fdf"
+    },
+    {
+      "path": "data/golden_out.hex",
+      "sha256": "260fdf1b4096fe6b07599286c029d2223bc5e6d5e288c442d1d73f27064a468b"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "sim/out/sim_summary.json",
+      "sha256": "f7afc02555c4095fc07483cbfd156b3fd318522113d0381a291ed59d40300e47"
+    }
+  ],
+  "metrics": {
+    "status": "PASS",
+    "log": "sim/out/iverilog.log",
+    "log_lines": 3,
+    "checked": 2000,
+    "errors": 0,
+    "max_abs_err": 0,
+    "first_mismatches": [],
+    "tool_errors": [],
+    "tb_errors": [],
+    "suspected_owner": null
+  },
+  "next_suggested": "doc_agent"
+}

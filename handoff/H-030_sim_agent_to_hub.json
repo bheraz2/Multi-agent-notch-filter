@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-030",
+  "reply_to": "H-029",
+  "run_id": "run-20261125-153854",
+  "iteration": 3,
+  "timestamp": "2026-11-26T10:00:39+00:00",
+  "from": "sim_agent",
+  "to": "hub",
+  "type": "result",
+  "status": "done",
+  "summary": "PASS checked 2000 errors 0 max_abs_err 0, bit exact TB would detect truncation",
+  "inputs": [
+    {
+      "path": "rtl/notch_iir_df1.sv",
+      "sha256": "e70e179156cf849873eb151dfdce1ee3d0921d605aa055a856e0648735dd9f0b"
+    },
+    {
+      "path": "data/golden_out.hex",
+      "sha256": "f23eab73bda966a709599c432585921ef43c992caca5bccc2e3d7fec9588ebfa"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "tb/tb_top.sv",
+      "sha256": "ff632f659ce65f958c4a65b63354f14302aff9468886285290a8e16314fe011a"
+    },
+    {
+      "path": "sim/out/sim_summary.json",
+      "sha256": "9632c164512f2581d7e3abcb5a5eae0fc55fb9d5ce4826b4e754a130072a7384"
+    }
+  ],
+  "metrics": {
+    "status": "PASS",
+    "log": "sim/out/xrun.log",
+    "log_lines": 111,
+    "checked": 2000,
+    "errors": 0,
+    "max_abs_err": 0,
+    "first_mismatches": [],
+    "tool_errors": [],
+    "tb_errors": [],
+    "failure_class": null,
+    "suspected_owner": null,
+    "hint": null,
+    "mismatches_in_log": 0
+  },
+  "next_suggested": "doc_agent"
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-035",
+  "reply_to": null,
+  "run_id": "run-20261125-153854",
+  "iteration": 3,
+  "timestamp": "2026-11-28T01:28:17+00:00",
+  "from": "hub",
+  "to": "matlab_agent",
+  "type": "task",
+  "status": "pending",
+  "summary": "Cascade golden model 60+120 Hz extension",
+  "task": {
+    "goal": "EXTENSION. Do not modify any existing 60 Hz file or output. Create matlab/gen_notch_cascade.m as a bit-exact golden model of the 60 Hz stage, coeffs read from data/filter_params.json, followed by a 120 Hz stage with Q2.14 coeffs B0=16081 B1=-2019 B2=16081 A1=-2019 A2=15778. Same arithmetic as spec/fixed_point_contract.md: round half up floor((acc+2^13)/2^14), saturate to Q1.15, 16-bit intermediate between stages. Input is the existing data/stim_noisy.hex: read it, do not regenerate or overwrite it. N=2000. Write ONLY data/cascade_stage1_out.hex, data/cascade_golden_out.hex and data/cascade_params.json. Stage 1 output must equal existing data/golden_out.hex. Run via scripts/run_matlab.sh gen_notch_cascade and confirm the 60 Hz data files are unchanged.",
+    "constraints": [
+      "write only new files matlab/gen_notch_cascade.m and data/cascade_*",
+      "do not edit matlab/gen_notch_vectors.m or existing data files"
+    ],
+    "acceptance": "run_matlab.sh gen_notch_cascade succeeds, cascade_golden_out.hex has 2000 lines, stage1 equals data/golden_out.hex, existing data files unmodified"
+  },
+  "inputs": [
+    {
+      "path": "spec/fixed_point_contract.md",
+      "sha256": "9005eaa6521c7e185f385d1535d668959d48f1cff3feccfbd35b181f1ec86054"
+    },
+    {
+      "path": "data/filter_params.json",
+      "sha256": "03758f5b938177e63909e822cd997befcd48635941c0a3c759c8f231ab79a346"
+    },
+    {
+      "path": "data/stim_noisy.hex",
+      "sha256": "d83d09f0f69008c34e2a60aca7d5bb107179aff112746fe29271be85737ab962"
+    },
+    {
+      "path": "data/golden_out.hex",
+      "sha256": "f23eab73bda966a709599c432585921ef43c992caca5bccc2e3d7fec9588ebfa"
+    }
+  ],
+  "outputs": [],
+  "next_suggested": null
+}

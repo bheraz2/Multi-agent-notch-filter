@@ -1,0 +1,46 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./scripts/run_matlab.sh:*)",
+      "Bash(./scripts/run_xrun.sh:*)",
+      "Bash(SIM=iverilog ./scripts/run_xrun.sh:*)",
+      "Bash(N=100 ./scripts/run_xrun.sh:*)", "Bash(N=500 ./scripts/run_xrun.sh:*)", "Bash(N=2000 ./scripts/run_xrun.sh:*)",
+      "Bash(SIM=iverilog N=100 ./scripts/run_xrun.sh:*)", "Bash(SIM=iverilog N=500 ./scripts/run_xrun.sh:*)", "Bash(SIM=iverilog N=2000 ./scripts/run_xrun.sh:*)",
+      "Bash(WAVES=1 ./scripts/run_xrun.sh:*)",
+      "Bash(python3 scripts/log_excerpt.py:*)",
+      "Bash(python3 scripts/check_matlab_outputs.py:*)",
+      "Bash(python3 scripts/gen_coeff_pkg.py:*)",
+      "Bash(python3 scripts/summarize_sim.py:*)",
+      "Bash(python3 scripts/make_handoff.py:*)",
+      "Bash(python3 scripts/validate_handoff.py:*)",
+      "Bash(python3 scripts/hub_status.py:*)",
+      "Bash(python3 scripts/log_event.py:*)",
+      "Bash(python3 scripts/render_report.py:*)",
+      "Bash(python3 scripts/route.py:*)",
+      "Bash(python3 scripts/check_rtl_static.py:*)",
+      "Read(./**)",
+      "Edit(./matlab/**)", "Edit(./rtl/**)", "Edit(./tb/**)", "Edit(./docs/**)",
+      "Write(./matlab/**)", "Write(./rtl/**)", "Write(./tb/**)", "Write(./docs/**)"
+    ],
+    "deny": [
+      "Edit(./spec/**)", "Write(./spec/**)",
+      "Edit(./interfaces/**)", "Write(./interfaces/**)",
+      "Edit(./scripts/**)", "Write(./scripts/**)",
+      "Edit(./.claude/**)", "Write(./.claude/**)",
+      "Edit(./handoff/**)", "Write(./handoff/**)",
+      "Read(./.env)", "Read(~/.ssh/**)",
+      "Bash(curl:*)", "Bash(wget:*)", "Bash(ssh:*)", "Bash(sudo:*)", "Bash(rm:*)", "Bash(git push:*)",
+      "WebFetch", "WebSearch"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard_bash.py" }
+        ]
+      }
+    ]
+  }
+}

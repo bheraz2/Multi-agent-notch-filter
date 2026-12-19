@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-019",
+  "reply_to": null,
+  "run_id": "run-20261125-153854",
+  "iteration": 2,
+  "timestamp": "2026-11-26T09:40:08+00:00",
+  "from": "hub",
+  "to": "sim_agent",
+  "type": "task",
+  "status": "pending",
+  "summary": "RTL delivered: verify against golden vectors",
+  "task": {
+    "goal": "Build/refresh the self-checking tb/tb_top.sv and run the regression against the golden vectors",
+    "constraints": [],
+    "acceptance": "sim/out/sim_summary.json status PASS, errors 0"
+  },
+  "inputs": [
+    {
+      "path": "rtl/notch_iir_df1.sv",
+      "sha256": "e70e179156cf849873eb151dfdce1ee3d0921d605aa055a856e0648735dd9f0b"
+    },
+    {
+      "path": "data/golden_out.hex",
+      "sha256": "f23eab73bda966a709599c432585921ef43c992caca5bccc2e3d7fec9588ebfa"
+    }
+  ],
+  "outputs": [],
+  "next_suggested": null
+}

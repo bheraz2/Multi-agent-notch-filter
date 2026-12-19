@@ -1,0 +1,120 @@
+{
+  "_comment": "The ONLY programs an agent may execute. Reviewed by a human; write-protected for agents. guard_bash.py enforces it.",
+  "scripts": {
+    "scripts/run_matlab.sh": {
+      "agents": [
+        "matlab_agent"
+      ],
+      "purpose": "run one MATLAB function headless, then check exports",
+      "env": {}
+    },
+    "scripts/check_matlab_outputs.py": {
+      "agents": [
+        "matlab_agent",
+        "hub"
+      ],
+      "purpose": "quality gates on data/ exports",
+      "env": {}
+    },
+    "scripts/gen_coeff_pkg.py": {
+      "agents": [
+        "rtl_agent"
+      ],
+      "purpose": "filter_params.json -> rtl/notch_coeffs_pkg.sv",
+      "env": {}
+    },
+    "scripts/run_xrun.sh": {
+      "agents": [
+        "rtl_agent",
+        "sim_agent"
+      ],
+      "purpose": "compile + simulate + summarize",
+      "env": {
+        "SIM": [
+          "xrun",
+          "iverilog"
+        ],
+        "WAVES": [
+          "0",
+          "1"
+        ],
+        "N": [
+          "100",
+          "500",
+          "2000"
+        ]
+      }
+    },
+    "scripts/summarize_sim.py": {
+      "agents": [
+        "sim_agent"
+      ],
+      "purpose": "simulator log -> sim_summary.json",
+      "env": {}
+    },
+    "scripts/log_excerpt.py": {
+      "agents": [
+        "matlab_agent",
+        "rtl_agent",
+        "sim_agent"
+      ],
+      "purpose": "bounded excerpt of a log in logs/ or sim/out/",
+      "env": {}
+    },
+    "scripts/make_handoff.py": {
+      "agents": [
+        "hub",
+        "matlab_agent",
+        "rtl_agent",
+        "sim_agent",
+        "doc_agent"
+      ],
+      "purpose": "create + validate + log a handoff message",
+      "env": {}
+    },
+    "scripts/validate_handoff.py": {
+      "agents": [
+        "hub"
+      ],
+      "purpose": "schema + stale-hash check",
+      "env": {}
+    },
+    "scripts/hub_status.py": {
+      "agents": [
+        "hub"
+      ],
+      "purpose": "compact run state",
+      "env": {}
+    },
+    "scripts/log_event.py": {
+      "agents": [
+        "hub"
+      ],
+      "purpose": "append to logs/events.jsonl",
+      "env": {}
+    },
+    "scripts/render_report.py": {
+      "agents": [
+        "doc_agent"
+      ],
+      "purpose": "events + handoffs -> docs/progress_log.md; --final adds the report skeleton",
+      "env": {}
+    },
+    "scripts/route.py": {
+      "agents": [
+        "hub"
+      ],
+      "purpose": "routing table as code: next task/escalation + ready command",
+      "env": {}
+    },
+    "scripts/check_rtl_static.py": {
+      "agents": [
+        "rtl_agent",
+        "sim_agent",
+        "hub"
+      ],
+      "purpose": "static pre-check of rtl/notch_iir_df1.sv (interface, rounding, gating, synthesizability)",
+      "env": {}
+    }
+  }
+}

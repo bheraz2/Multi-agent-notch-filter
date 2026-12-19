@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-028",
+  "reply_to": "H-027",
+  "run_id": "run-20261125-153854",
+  "iteration": 3,
+  "timestamp": "2026-11-26T10:00:09+00:00",
+  "from": "rtl_agent",
+  "to": "hub",
+  "type": "result",
+  "status": "done",
+  "summary": "Line 26 changed: acc_shr = (acc + RND) >>> COEF_FRAC (was truncating; rounding hint). Static check PASS. Compile-only returned NO_RESULT (no tool_errors, no COMPILE_ERROR) twice; COMPILE_OK not confirmed, sim agent to verify.",
+  "inputs": [
+    {
+      "path": "data/filter_params.json",
+      "sha256": "03758f5b938177e63909e822cd997befcd48635941c0a3c759c8f231ab79a346"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "rtl/notch_coeffs_pkg.sv",
+      "sha256": "af75c950ddab119d8a73c5b4390b01968a4cca3b8cae398a6a1c7077c8d180c6"
+    },
+    {
+      "path": "rtl/notch_iir_df1.sv",
+      "sha256": "e70e179156cf849873eb151dfdce1ee3d0921d605aa055a856e0648735dd9f0b"
+    }
+  ],
+  "next_suggested": "sim_agent"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-007",
+  "reply_to": null,
+  "run_id": "run-20261028-234805",
+  "iteration": 2,
+  "timestamp": "2026-10-29T06:48:05+00:00",
+  "from": "hub",
+  "to": "rtl_agent",
+  "type": "task",
+  "status": "pending",
+  "summary": "Fix rounding",
+  "task": {
+    "goal": "Fix mismatches reported in H-006",
+    "constraints": [
+      "hint: check rounding (+2^(F-1)) and >>> vs >>",
+      "do not touch tb/ or data/"
+    ],
+    "acceptance": "sim_agent reports PASS"
+  },
+  "inputs": [
+    {
+      "path": "sim/out/sim_summary.json",
+      "sha256": "e8d6323c2ee2964c8eb5b5eebf196c833a0b883b32f3010fa6adcc30fb26ed90"
+    }
+  ],
+  "outputs": [],
+  "next_suggested": null
+}

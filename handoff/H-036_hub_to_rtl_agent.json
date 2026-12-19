@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-036",
+  "reply_to": null,
+  "run_id": "run-20261125-153854",
+  "iteration": 3,
+  "timestamp": "2026-11-28T01:28:20+00:00",
+  "from": "hub",
+  "to": "rtl_agent",
+  "type": "task",
+  "status": "pending",
+  "summary": "Cascade RTL extension",
+  "task": {
+    "goal": "EXTENSION. Create rtl/notch_cascade.sv with module notch_cascade, ports clk rst_n in_valid in_data[15:0] out_valid out_data[15:0]. It instantiates the existing notch_iir_df1 60 Hz stage as-is, feeding a new 120 Hz stage module defined in the same file, e.g. notch_iir_df1_120, with localparams B0=16081 B1=-2019 B2=16081 A1=-2019 A2=15778 COEF_FRAC=14. Same arithmetic as the 60 Hz stage: round half up, saturate to 16 bit, valid-gated state. Stage 2 in_valid/in_data come from stage 1 out_valid/out_data. Names must not clash with notch_coeffs_pkg. Do not modify rtl/notch_iir_df1.sv or rtl/notch_coeffs_pkg.sv. Run scripts/check_rtl_static.py where applicable. run_xrun.sh --compile-only only compiles the 60 Hz files, so report cascade compile as pending the script change.",
+    "constraints": [
+      "write only rtl/notch_cascade.sv",
+      "do not touch tb, sim, data or matlab"
+    ],
+    "acceptance": "rtl/notch_cascade.sv exists, synthesizable, static-check clean as far as the script supports"
+  },
+  "inputs": [
+    {
+      "path": "spec/fixed_point_contract.md",
+      "sha256": "9005eaa6521c7e185f385d1535d668959d48f1cff3feccfbd35b181f1ec86054"
+    },
+    {
+      "path": "data/filter_params.json",
+      "sha256": "03758f5b938177e63909e822cd997befcd48635941c0a3c759c8f231ab79a346"
+    },
+    {
+      "path": "rtl/notch_iir_df1.sv",
+      "sha256": "e70e179156cf849873eb151dfdce1ee3d0921d605aa055a856e0648735dd9f0b"
+    },
+    {
+      "path": "rtl/notch_coeffs_pkg.sv",
+      "sha256": "af75c950ddab119d8a73c5b4390b01968a4cca3b8cae398a6a1c7077c8d180c6"
+    }
+  ],
+  "outputs": [],
+  "next_suggested": null
+}

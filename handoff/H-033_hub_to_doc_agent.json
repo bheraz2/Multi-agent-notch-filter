@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-033",
+  "reply_to": null,
+  "run_id": "run-20261125-153854",
+  "iteration": 3,
+  "timestamp": "2026-11-26T10:03:31+00:00",
+  "from": "hub",
+  "to": "doc_agent",
+  "type": "task",
+  "status": "pending",
+  "summary": "Refresh final report after rounding fix loop (H-027..H-030)",
+  "task": {
+    "goal": "Re-render docs/progress_log.md and docs/final_report.md so iteration 3 includes H-031/H-032 and the final message count; update the lessons: the RTL sha256 e70e... recurs in H-008/H-018/H-028/H-030 because each fix reverted the file to its original content (hub reading, consistent with validate_handoff passing and H-030 not being listed stale); the bench detecting truncation is still unproven by a failing run",
+    "constraints": [
+      "run python3 scripts/render_report.py --final, then fill the narrative placeholders only; cite only rendered numbers"
+    ],
+    "acceptance": "final_report.md header counts and iteration 3 table match handoff/; no placeholders left"
+  },
+  "inputs": [],
+  "outputs": [],
+  "next_suggested": null
+}

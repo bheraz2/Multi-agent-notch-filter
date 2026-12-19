@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-040",
+  "reply_to": "H-035",
+  "run_id": "run-20261125-153854",
+  "iteration": 3,
+  "timestamp": "2026-11-28T01:30:29+00:00",
+  "from": "matlab_agent",
+  "to": "hub",
+  "type": "result",
+  "status": "done",
+  "summary": "Cascade golden model done: stage1 equals golden_out.hex, 2000 lines, 0 saturated; 60 Hz files untouched (gate check PASS)",
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "matlab/gen_notch_cascade.m",
+      "sha256": "6bbf7e0b67d4df6e5ad9bed415e598a522c72643eeefa1e9f206f610e2d687fe"
+    },
+    {
+      "path": "data/cascade_stage1_out.hex",
+      "sha256": "f23eab73bda966a709599c432585921ef43c992caca5bccc2e3d7fec9588ebfa"
+    },
+    {
+      "path": "data/cascade_golden_out.hex",
+      "sha256": "6b78ed345d3edf1f041f1e447b38755a1c48828045f8faeb8dd7fc31fe192032"
+    },
+    {
+      "path": "data/cascade_params.json",
+      "sha256": "bc26e5591c5b39db40457531ae1c0538f17846e7c2726d72efa12f693d7f454d"
+    }
+  ],
+  "metrics": {
+    "n_samples": 2000,
+    "stage1_matches_golden": 1,
+    "saturated_stage1": 0,
+    "saturated_stage2": 0
+  },
+  "next_suggested": "rtl_agent"
+}

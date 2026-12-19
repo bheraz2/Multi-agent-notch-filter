@@ -1,0 +1,56 @@
+{
+  "checked_on": "2026-12-18",
+  "scope": "Python reference-data and source checks; no fresh RTL simulation",
+  "checks": {
+    "matlab_exports": {
+      "status": "PASS",
+      "failed_gates": [],
+      "metrics": {
+        "attenuation_at_f0_db": -73.37,
+        "gain_dc_db": 0,
+        "bw_3db_measured_hz": 2.99,
+        "pole_radius": 0.981,
+        "hum_reduction_db": 67.841,
+        "fix_vs_float_max_lsb": 5,
+        "saturated_samples": 0
+      },
+      "coeff_int": {
+        "b0": 16081,
+        "b1": -23445,
+        "b2": 16081,
+        "a1": -23445,
+        "a2": 15778
+      }
+    },
+    "rtl_static": {
+      "status": "PASS",
+      "file": "rtl/notch_iir_df1.sv",
+      "lines": 43,
+      "findings": [],
+      "suspected_owner": null
+    },
+    "reference_vectors": {
+      "status": "PASS",
+      "scope": "reference vectors only",
+      "results": {
+        "single_stage": {
+          "checked": 2000,
+          "mismatches": 0
+        },
+        "cascade_stage1": {
+          "checked": 2000,
+          "mismatches": 0
+        },
+        "cascade_output": {
+          "checked": 2000,
+          "mismatches": 0
+        }
+      }
+    }
+  },
+  "h030_fingerprint_matches": {
+    "rtl/notch_iir_df1.sv": true,
+    "data/golden_out.hex": true,
+    "tb/tb_top.sv": true
+  }
+}

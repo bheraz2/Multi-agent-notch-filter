@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-017",
+  "reply_to": null,
+  "run_id": "run-20261125-153854",
+  "iteration": 2,
+  "timestamp": "2026-11-26T09:39:51+00:00",
+  "from": "hub",
+  "to": "rtl_agent",
+  "type": "task",
+  "status": "pending",
+  "summary": "Fix missing if (in_valid) gating (Bug C); static check FAIL valid_gating while earlier sim PASS H-014 on same RTL hash",
+  "task": {
+    "goal": "Fix valid_gating in rtl/notch_iir_df1.sv: state regs must update only inside if (in_valid)",
+    "constraints": [
+      "Restore the missing if (in_valid) gating around x1,x2,y1,y2 (and out_data) updates in always_ff; out_valid <= in_valid stays ungated",
+      "Do not touch tb/, data/ or spec/",
+      "Bit-exact to spec/fixed_point_contract.md"
+    ],
+    "acceptance": "python3 scripts/check_rtl_static.py returns PASS"
+  },
+  "inputs": [
+    {
+      "path": "rtl/notch_iir_df1.sv",
+      "sha256": "d7df96d83f7f5a98ea08e42fe6013fa5d7157629bfead70605986352b7094e7b"
+    },
+    {
+      "path": "spec/fixed_point_contract.md",
+      "sha256": "9005eaa6521c7e185f385d1535d668959d48f1cff3feccfbd35b181f1ec86054"
+    },
+    {
+      "path": "data/filter_params.json",
+      "sha256": "03758f5b938177e63909e822cd997befcd48635941c0a3c759c8f231ab79a346"
+    }
+  ],
+  "outputs": [],
+  "issues": [
+    {
+      "severity": "error",
+      "rule": "valid_gating",
+      "summary": "state registers (x1,x2,y1,y2) must update only inside if (in_valid)",
+      "suspected_owner": "rtl_agent"
+    }
+  ],
+  "next_suggested": "hub"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-004",
+  "reply_to": "H-003",
+  "run_id": "run-20261125-153854",
+  "iteration": 1,
+  "timestamp": "2026-11-25T23:40:12+00:00",
+  "from": "rtl_agent",
+  "to": "hub",
+  "type": "result",
+  "status": "failed",
+  "summary": "gen_coeff_pkg.py FAIL: data/filter_params.json design block has no coef_w key, only coef_frac=14 and data_w=16. Suspected owner matlab_agent: add design.coef_w=16 to params JSON. RTL not written; I cannot edit data or scripts.",
+  "inputs": [
+    {
+      "path": "data/filter_params.json",
+      "sha256": "9bad23a6ba4075a9e2999fa6c9d9d50ac106129e44f3930fe3908521e6938258"
+    }
+  ],
+  "outputs": [],
+  "next_suggested": "matlab_agent"
+}

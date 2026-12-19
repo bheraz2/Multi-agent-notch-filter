@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-021",
+  "reply_to": null,
+  "run_id": "run-20261125-153854",
+  "iteration": 2,
+  "timestamp": "2026-11-26T09:40:22+00:00",
+  "from": "hub",
+  "to": "doc_agent",
+  "type": "task",
+  "status": "pending",
+  "summary": "Simulation passed: render progress log and final report",
+  "task": {
+    "goal": "Render docs/progress_log.md and write the final report",
+    "constraints": [
+      "run python3 scripts/render_report.py --final, then fill the narrative placeholders only",
+      "Document Bug C: static FAIL valid_gating (iteration 1) vs earlier sim PASS H-014 on the same buggy RTL, the hub override, fix H-018, and re-verification H-020. Preserve original failure evidence."
+    ],
+    "acceptance": "docs/progress_log.md and docs/final_report.md exist"
+  },
+  "inputs": [],
+  "outputs": [],
+  "next_suggested": null
+}

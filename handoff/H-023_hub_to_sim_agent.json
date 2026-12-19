@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-023",
+  "reply_to": null,
+  "run_id": "run-20261125-153854",
+  "iteration": 2,
+  "timestamp": "2026-11-26T09:53:19+00:00",
+  "from": "hub",
+  "to": "sim_agent",
+  "type": "task",
+  "status": "pending",
+  "summary": "Rtl/notch_iir_df1.sv changed after H-020: that result is stale and must not be reused",
+  "task": {
+    "goal": "Build/refresh the self-checking tb/tb_top.sv and run the regression against the golden vectors",
+    "constraints": [
+      "changed: rtl/notch_iir_df1.sv",
+      "re-run the regression; do not touch rtl/ or data/"
+    ],
+    "acceptance": "sim/out/sim_summary.json status PASS, errors 0"
+  },
+  "inputs": [
+    {
+      "path": "rtl/notch_iir_df1.sv",
+      "sha256": "ec44f67e2c22effc57e501014396a8d79f929d86f5a54cef57bbde56b637ce6d"
+    },
+    {
+      "path": "data/golden_out.hex",
+      "sha256": "f23eab73bda966a709599c432585921ef43c992caca5bccc2e3d7fec9588ebfa"
+    }
+  ],
+  "outputs": [],
+  "next_suggested": null
+}

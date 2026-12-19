@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-009",
+  "reply_to": null,
+  "run_id": "run-20261125-153854",
+  "iteration": 1,
+  "timestamp": "2026-11-25T23:41:17+00:00",
+  "from": "hub",
+  "to": "sim_agent",
+  "type": "task",
+  "status": "pending",
+  "summary": "RTL written; verify compile and run regression",
+  "task": {
+    "goal": "Write/refresh tb/tb_top.sv and run the full regression via scripts/run_xrun.sh; report PASS/FAIL with suspected owner. Note rtl_agent saw NO_RESULT from run_xrun.sh --compile-only (no COMPILE_OK/COMPILE_ERROR); diagnose whether this is an environment/script problem",
+    "constraints": [],
+    "acceptance": "python3 scripts/summarize_sim.py prints a definitive PASS or FAIL"
+  },
+  "inputs": [
+    {
+      "path": "data/filter_params.json",
+      "sha256": "03758f5b938177e63909e822cd997befcd48635941c0a3c759c8f231ab79a346"
+    },
+    {
+      "path": "spec/fixed_point_contract.md",
+      "sha256": "9005eaa6521c7e185f385d1535d668959d48f1cff3feccfbd35b181f1ec86054"
+    },
+    {
+      "path": "rtl/notch_iir_df1.sv",
+      "sha256": "e70e179156cf849873eb151dfdce1ee3d0921d605aa055a856e0648735dd9f0b"
+    },
+    {
+      "path": "rtl/notch_coeffs_pkg.sv",
+      "sha256": "af75c950ddab119d8a73c5b4390b01968a4cca3b8cae398a6a1c7077c8d180c6"
+    }
+  ],
+  "outputs": [],
+  "next_suggested": null
+}

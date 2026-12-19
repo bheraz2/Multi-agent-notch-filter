@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-001",
+  "reply_to": null,
+  "run_id": "run-20261028-234805",
+  "iteration": 1,
+  "timestamp": "2026-10-29T06:48:05+00:00",
+  "from": "hub",
+  "to": "matlab_agent",
+  "type": "task",
+  "status": "pending",
+  "summary": "Start of run: golden model",
+  "task": {
+    "goal": "Generate clean+polluted ECG, design 60 Hz notch, export bit-exact vectors and filter_params.json",
+    "constraints": [],
+    "acceptance": "check_matlab_outputs.py status PASS"
+  },
+  "inputs": [
+    {
+      "path": "spec/design_spec.md",
+      "sha256": "3155f4dd8530a3dd390fb1908e66e1a19e9a9ad46a22e6c4cf8104c8901d7d5e"
+    },
+    {
+      "path": "spec/fixed_point_contract.md",
+      "sha256": "9005eaa6521c7e185f385d1535d668959d48f1cff3feccfbd35b181f1ec86054"
+    }
+  ],
+  "outputs": [],
+  "next_suggested": null
+}

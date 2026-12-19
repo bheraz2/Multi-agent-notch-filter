@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-039",
+  "reply_to": "H-037",
+  "run_id": "run-20261125-153854",
+  "iteration": 3,
+  "timestamp": "2026-11-28T01:29:21+00:00",
+  "from": "sim_agent",
+  "to": "hub",
+  "type": "result",
+  "status": "done",
+  "summary": "tb/tb_cascade.sv and sim/filelist_cascade.f exist, not simulated. Ready for a cascade run once rtl/notch_cascade.sv and data/cascade_golden_out.hex exist.",
+  "inputs": [
+    {
+      "path": "tb/tb_top.sv",
+      "sha256": "ff632f659ce65f958c4a65b63354f14302aff9468886285290a8e16314fe011a"
+    },
+    {
+      "path": "sim/filelist.f",
+      "sha256": "ab6630c8beffee9b1ec28dcca03f19fede61e5828f214ae02bf15a812e372194"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "tb/tb_cascade.sv",
+      "sha256": "eb06785d8108387207b583e29e23ca1b21fb34b2461096cdbff1ea3ab7177e87"
+    },
+    {
+      "path": "sim/filelist_cascade.f",
+      "sha256": "7057eb4cc546cfd838fbbe676f416cd4f6ff17bb18719a0471e6bec28cfbd989"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "info",
+      "suspected_owner": "hub",
+      "summary": "Process note: the hub asked me to record that run_xrun.sh was run once against the no-simulation constraint, re-running the 60 Hz regression. I did not run it in this session and cannot verify that claim, so I am not asserting it. sim/out/sim_summary.json currently shows the 60 Hz regression PASS checked 2000 errors 0, but its origin is not confirmed by me. No cascade simulation was run.",
+      "evidence": "sim/out/sim_summary.json"
+    }
+  ],
+  "next_suggested": "hub"
+}

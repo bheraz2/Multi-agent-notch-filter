@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-016",
+  "reply_to": "H-015",
+  "run_id": "run-20261125-153854",
+  "iteration": 1,
+  "timestamp": "2026-11-26T09:26:51+00:00",
+  "from": "doc_agent",
+  "to": "hub",
+  "type": "result",
+  "status": "done",
+  "summary": "Progress log rendered; final report narrative written (2 placeholders filled)",
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "docs/progress_log.md",
+      "sha256": "0194371904138acf5477d8f1baf1dce87bb84f62ef49b8626bd00b134fe8819f"
+    },
+    {
+      "path": "docs/final_report.md",
+      "sha256": "d12235487f4fa07a15cbc2643293d967758dd44bd263312123c5f045a6c98710"
+    }
+  ],
+  "next_suggested": null
+}

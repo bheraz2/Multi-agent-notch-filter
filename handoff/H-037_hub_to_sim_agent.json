@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-037",
+  "reply_to": null,
+  "run_id": "run-20261125-153854",
+  "iteration": 3,
+  "timestamp": "2026-11-28T01:28:29+00:00",
+  "from": "hub",
+  "to": "sim_agent",
+  "type": "task",
+  "status": "pending",
+  "summary": "Cascade testbench extension",
+  "task": {
+    "goal": "EXTENSION. Create tb/tb_cascade.sv, top module tb_cascade, a self-checking testbench modeled on tb/tb_top.sv but instantiating notch_cascade from rtl/notch_cascade.sv. Stimulus data/stim_noisy.hex, golden data/cascade_golden_out.hex, 2000 samples, same bubbles, same plusargs N BUBBLES STIM GOLD, output file sim/out/rtl_cascade_out.hex. Print exactly one line: SIM_RESULT: PASS|FAIL checked=N errors=E max_abs_err=M in the same format as tb_top. Also create sim/filelist_cascade.f listing rtl/notch_coeffs_pkg.sv, rtl/notch_iir_df1.sv, rtl/notch_cascade.sv, tb/tb_cascade.sv. Do NOT edit tb/tb_top.sv or sim/filelist.f. Do NOT run any simulation: the cascade mode of run_xrun.sh does not exist yet and the cascade RTL and golden files are being produced in parallel by other agents. Report the two files and whether they are ready for a cascade run.",
+    "constraints": [
+      "write only tb/tb_cascade.sv and sim/filelist_cascade.f",
+      "do not run simulations"
+    ],
+    "acceptance": "tb/tb_cascade.sv and sim/filelist_cascade.f exist, 60 Hz tb and filelist untouched"
+  },
+  "inputs": [
+    {
+      "path": "spec/fixed_point_contract.md",
+      "sha256": "9005eaa6521c7e185f385d1535d668959d48f1cff3feccfbd35b181f1ec86054"
+    },
+    {
+      "path": "tb/tb_top.sv",
+      "sha256": "ff632f659ce65f958c4a65b63354f14302aff9468886285290a8e16314fe011a"
+    },
+    {
+      "path": "sim/filelist.f",
+      "sha256": "ab6630c8beffee9b1ec28dcca03f19fede61e5828f214ae02bf15a812e372194"
+    }
+  ],
+  "outputs": [],
+  "next_suggested": null
+}

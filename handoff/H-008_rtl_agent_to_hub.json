@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-008",
+  "reply_to": "H-007",
+  "run_id": "run-20261125-153854",
+  "iteration": 1,
+  "timestamp": "2026-11-25T23:41:05+00:00",
+  "from": "rtl_agent",
+  "to": "hub",
+  "type": "result",
+  "status": "failed",
+  "summary": "Wrote DF-I datapath (40-bit acc, +RND >>> 14, saturate, state gated by in_valid); static check PASS. run_xrun.sh --compile-only returned NO_RESULT twice (no COMPILE_OK/COMPILE_ERROR, no tool_errors, suspected_owner hub) - likely environment/script issue, not an RTL error I can see; compile unconfirmed.",
+  "inputs": [
+    {
+      "path": "data/filter_params.json",
+      "sha256": "03758f5b938177e63909e822cd997befcd48635941c0a3c759c8f231ab79a346"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "rtl/notch_coeffs_pkg.sv",
+      "sha256": "af75c950ddab119d8a73c5b4390b01968a4cca3b8cae398a6a1c7077c8d180c6"
+    },
+    {
+      "path": "rtl/notch_iir_df1.sv",
+      "sha256": "e70e179156cf849873eb151dfdce1ee3d0921d605aa055a856e0648735dd9f0b"
+    }
+  ],
+  "next_suggested": "hub"
+}

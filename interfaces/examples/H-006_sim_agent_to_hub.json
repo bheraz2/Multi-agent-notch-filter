@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-006",
+  "reply_to": "H-005",
+  "run_id": "run-20261028-234805",
+  "iteration": 1,
+  "timestamp": "2026-10-29T06:48:05+00:00",
+  "from": "sim_agent",
+  "to": "hub",
+  "type": "result",
+  "status": "failed",
+  "summary": "FAIL: small errors that grow via feedback",
+  "inputs": [
+    {
+      "path": "rtl/notch_iir_df1.sv",
+      "sha256": "6d32aa858756661134a545ea9a34a9d20e70c081ce57ad9ac9ed2628176d4f8e"
+    },
+    {
+      "path": "data/golden_out.hex",
+      "sha256": "260fdf1b4096fe6b07599286c029d2223bc5e6d5e288c442d1d73f27064a468b"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "tb/tb_top.sv",
+      "sha256": "5cad390621d2d9062553c8b08ac8ca796af8d5a47cf8d7aeb9a3d95203b7fc2b"
+    },
+    {
+      "path": "sim/out/sim_summary.json",
+      "sha256": "e8d6323c2ee2964c8eb5b5eebf196c833a0b883b32f3010fa6adcc30fb26ed90"
+    }
+  ],
+  "metrics": {
+    "status": "FAIL",
+    "log": "sim/out/iverilog.log",
+    "log_lines": 13,
+    "checked": 2000,
+    "errors": 1666,
+    "max_abs_err": 8,
+    "first_mismatches": [
+      {
+        "idx": 4,
+        "in": -1403,
+        "exp": -1261,
+        "got": -1262,
+        "diff": 1
+      },
+      {
+        "idx": 5,
+        "in": -6334,
+        "exp": -5684,
+        "got": -5686,
+        "diff": 2
+      },
+      {
+        "idx": 6,
+        "in": -8100,
+        "exp": -7183,
+        "got": -7185,
+        "diff": 2
+      },
+      {
+        "idx": 7,
+        "in": -5349,
+        "exp": -4681,
+        "got": -4682,
+        "diff": 1
+      },
+      {
+        "idx": 9,
+        "in": 5870,
+        "exp": 4896,
+        "got": 4897,
+        "diff": 1
+      }
+    ],
+    "tool_errors": [],
+    "tb_errors": [],
+    "suspected_owner": "rtl_agent",
+    "hint": "small (few-LSB) errors that grow via feedback: check rounding (+2^(F-1)) and >>> vs >>"
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "suspected_owner": "rtl_agent",
+      "summary": "Few-LSB mismatches growing through feedback: rounding missing",
+      "evidence": "sim/out/sim_summary.json"
+    }
+  ],
+  "next_suggested": "rtl_agent"
+}

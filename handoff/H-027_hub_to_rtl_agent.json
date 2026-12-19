@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-027",
+  "reply_to": null,
+  "run_id": "run-20261125-153854",
+  "iteration": 3,
+  "timestamp": "2026-11-26T09:59:58+00:00",
+  "from": "hub",
+  "to": "rtl_agent",
+  "type": "task",
+  "status": "pending",
+  "summary": "Static check FAIL: missing + RND before the COEF_FRAC shift",
+  "task": {
+    "goal": "Fix rounding in rtl/notch_iir_df1.sv: static check FAIL (rule rounding)",
+    "constraints": [
+      "issue: rounding: line 26 acc_shr = acc >>> COEF_FRAC truncates; use (acc + RND) >>> COEF_FRAC per spec/fixed_point_contract.md",
+      "keep if (in_valid) gating and out_valid <= in_valid as is",
+      "do not touch tb/ or data/"
+    ],
+    "acceptance": "python3 scripts/check_rtl_static.py reports PASS; run_xrun.sh --compile-only 0 errors"
+  },
+  "inputs": [
+    {
+      "path": "spec/fixed_point_contract.md",
+      "sha256": "9005eaa6521c7e185f385d1535d668959d48f1cff3feccfbd35b181f1ec86054"
+    },
+    {
+      "path": "data/filter_params.json",
+      "sha256": "03758f5b938177e63909e822cd997befcd48635941c0a3c759c8f231ab79a346"
+    },
+    {
+      "path": "rtl/notch_iir_df1.sv",
+      "sha256": "ec44f67e2c22effc57e501014396a8d79f929d86f5a54cef57bbde56b637ce6d"
+    }
+  ],
+  "outputs": [],
+  "issues": [
+    {
+      "severity": "error",
+      "summary": "rounding: acc_shr = acc >>> COEF_FRAC lacks + RND",
+      "rule": "rounding",
+      "suspected_owner": "rtl_agent",
+      "file": "rtl/notch_iir_df1.sv",
+      "line": 26
+    }
+  ],
+  "next_suggested": null
+}

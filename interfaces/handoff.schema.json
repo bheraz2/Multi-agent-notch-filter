@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "compe572/handoff/1.0",
+  "title": "Agent handoff message",
+  "description": "The ONLY way agents exchange work. One message = one JSON file in handoff/. Created with scripts/make_handoff.py, checked with scripts/validate_handoff.py.",
+  "type": "object",
+  "required": ["schema_version", "msg_id", "run_id", "iteration", "timestamp", "from", "to", "type", "status", "summary"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "msg_id":    { "type": "string", "pattern": "^H-[0-9]{3}$", "description": "Sequential id assigned by make_handoff.py" },
+    "reply_to":  { "type": ["string", "null"], "pattern": "^H-[0-9]{3}$", "description": "msg_id of the task this result answers" },
+    "run_id":    { "type": "string" },
+    "iteration": { "type": "integer", "minimum": 1, "description": "Hub loop counter; increments on every re-route after a failure" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "from":      { "$ref": "#/$defs/agent" },
+    "to":        { "$ref": "#/$defs/agent" },
+    "type":      { "enum": ["task", "result", "escalation"] },
+    "status":    { "enum": ["pending", "done", "failed", "blocked"] },
+    "task": {
+      "type": "object",
+      "description": "Present when type = task",
+      "required": ["goal", "acceptance"],
+      "additionalProperties": false,
+      "properties": {
+        "goal":        { "type": "string", "maxLength": 600 },
+        "constraints": { "type": "array", "items": { "type": "string", "maxLength": 200 } },
+        "acceptance":  { "type": "string", "maxLength": 300, "description": "How the receiver knows it is done -- usually a script + expected status" }
+      }
+    },
+    "inputs":  { "type": "array", "items": { "$ref": "#/$defs/artifact" } },
+    "outputs": { "type": "array", "items": { "$ref": "#/$defs/artifact" } },
+    "metrics": { "type": "object", "description": "Numbers copied from script JSON output, never typed by hand" },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["severity", "suspected_owner", "summary"],
+        "additionalProperties": false,
+        "properties": {
+          "severity":        { "enum": ["info", "warning", "error"] },
+          "suspected_owner": { "$ref": "#/$defs/agent" },
+          "summary":         { "type": "string", "maxLength": 300 },
+          "evidence":        { "type": "string", "description": "Path to a file (summary JSON, log) -- not pasted log text" }
+        }
+      }
+    },
+    "summary":        { "type": "string", "maxLength": 400 },
+    "next_suggested": { "anyOf": [{ "$ref": "#/$defs/agent" }, { "type": "null" }] }
+  },
+  "$defs": {
+    "agent": { "enum": ["hub", "matlab_agent", "rtl_agent", "sim_agent", "doc_agent", "human"] },
+    "artifact": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "path":   { "type": "string", "pattern": "^(spec|data|rtl|tb|sim|matlab|docs|logs)/" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-012",
+  "reply_to": "H-011",
+  "run_id": "run-20261125-153854",
+  "iteration": 1,
+  "timestamp": "2026-11-25T23:42:08+00:00",
+  "from": "doc_agent",
+  "to": "hub",
+  "type": "result",
+  "status": "done",
+  "summary": "Progress log rendered; final report narrative written (2 placeholders filled); Design and Key metrics sections not rendered, issue raised",
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "docs/progress_log.md",
+      "sha256": "d7dfb31a3d04322c4eaf43ab1466e74b005b51d783e5bea4696557fe9906ff7c"
+    },
+    {
+      "path": "docs/final_report.md",
+      "sha256": "cd790815921afc54e1aca2bb38c9c0ab7d1932eca569b6dcbc152949d09794c4"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "suspected_owner": "hub",
+      "summary": "render_report.py --final did not fill the Design table (printed _data/filter_params.json not available_) and no Key metrics table appears in docs/final_report.md, although data/filter_params.json exists and contains design and metrics values",
+      "evidence": "docs/final_report.md lines 7-10; data/filter_params.json"
+    }
+  ],
+  "next_suggested": null
+}

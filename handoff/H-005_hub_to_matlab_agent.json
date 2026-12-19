@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-005",
+  "reply_to": null,
+  "run_id": "run-20261125-153854",
+  "iteration": 1,
+  "timestamp": "2026-11-25T23:40:22+00:00",
+  "from": "hub",
+  "to": "matlab_agent",
+  "type": "task",
+  "status": "pending",
+  "summary": "Fix params JSON: missing design.coef_w",
+  "task": {
+    "goal": "Add design.coef_w (=16 per spec/fixed_point_contract.md) to data/filter_params.json export so gen_coeff_pkg.py works; re-export outputs",
+    "constraints": [
+      "issue from H-004: data/filter_params.json design block has no coef_w key, only coef_frac=14 and data_w=16"
+    ],
+    "acceptance": "python3 scripts/check_matlab_outputs.py prints status PASS"
+  },
+  "inputs": [
+    {
+      "path": "spec/fixed_point_contract.md",
+      "sha256": "9005eaa6521c7e185f385d1535d668959d48f1cff3feccfbd35b181f1ec86054"
+    },
+    {
+      "path": "data/filter_params.json",
+      "sha256": "9bad23a6ba4075a9e2999fa6c9d9d50ac106129e44f3930fe3908521e6938258"
+    }
+  ],
+  "outputs": [],
+  "next_suggested": null
+}

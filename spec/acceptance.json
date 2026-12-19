@@ -1,0 +1,18 @@
+{
+  "_comment": "Machine-readable acceptance limits. Owned by the instructor/hub; agents may READ but never edit.",
+  "matlab": {
+    "max_attenuation_at_f0_db": -40.0,
+    "bw_tolerance_hz": 0.5,
+    "max_passband_deviation_db": 0.1,
+    "max_pole_radius": 0.995,
+    "min_hum_reduction_db": 30.0
+  },
+  "sim": {
+    "required_status": "PASS",
+    "max_errors": 0
+  },
+  "hub": {
+    "max_iterations": 4,
+    "max_retries_per_agent": 2
+  }
+}

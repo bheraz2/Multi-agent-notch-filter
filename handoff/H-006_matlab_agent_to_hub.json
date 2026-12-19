@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "H-006",
+  "reply_to": "H-005",
+  "run_id": "run-20261125-153854",
+  "iteration": 1,
+  "timestamp": "2026-11-25T23:40:41+00:00",
+  "from": "matlab_agent",
+  "to": "hub",
+  "type": "result",
+  "status": "done",
+  "summary": "Added design.coef_w=16 to filter_params.json; all gates PASS",
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "matlab/gen_notch_vectors.m",
+      "sha256": "6fe548dc8ffcdbd46073994643d2caebecb4b51899f3a7d656fc62b330111753"
+    },
+    {
+      "path": "data/filter_params.json",
+      "sha256": "03758f5b938177e63909e822cd997befcd48635941c0a3c759c8f231ab79a346"
+    },
+    {
+      "path": "data/stim_noisy.hex",
+      "sha256": "d83d09f0f69008c34e2a60aca7d5bb107179aff112746fe29271be85737ab962"
+    },
+    {
+      "path": "data/stim_clean.hex",
+      "sha256": "980015a7bb49861dc0eb5ee3f4edf10311448b8ef4a3fa28213cf99e220f28df"
+    },
+    {
+      "path": "data/golden_out.hex",
+      "sha256": "f23eab73bda966a709599c432585921ef43c992caca5bccc2e3d7fec9588ebfa"
+    }
+  ],
+  "metrics": {
+    "attenuation_at_f0_db": -73.37,
+    "gain_dc_db": 0,
+    "bw_3db_measured_hz": 2.99,
+    "pole_radius": 0.981,
+    "hum_reduction_db": 67.841,
+    "fix_vs_float_max_lsb": 5,
+    "saturated_samples": 0
+  },
+  "next_suggested": "rtl_agent"
+}
