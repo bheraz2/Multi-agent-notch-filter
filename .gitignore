@@ -1,0 +1,25 @@
+# Simulator and generated runtime artifacts
+sim/out/*
+!sim/out/.gitkeep
+xcelium.d/
+*.shm/
+*.history
+*.diag
+*.vvp
+xrun.log
+waves.vcd
+
+# Python and editor files
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+*.swp
+
+# Local EDA configuration and credentials
+cds.lib
+.cdsinit
+.runset.*
+.env
+.env.*
+.claude/settings.local.json
