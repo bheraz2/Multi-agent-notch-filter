@@ -108,8 +108,3 @@ The lab used MATLAB R2021b and Xcelium 25.03. The wrappers contain Octave/Icarus
 | `handoff/`, `logs/` | Recorded lab tasks, results, and event history |
 | `docs/`, `tools/` | Reports, portfolio verification, plotting and vector-check utilities |
 
-## Credits and scope
-
-This is an **AI-assisted academic engineering project**, not a claim that every file was written manually. Bryan's project work involved operating and reviewing the MATLAB-to-RTL flow, debugging integration issues, conducting bug-injection exercises, and extending the design. The starter framework, specifications, and lab utilities were supplied for COMPE 572 by **Zdravko Lukic**; Claude Code agents generated implementation and documentation artifacts under that framework.
-
-The repository demonstrates functional simulation and fixed-point modeling. It does not claim UVM, formal verification, FPGA deployment, synthesis timing closure, or clinical validation. See [attribution and publication notes](ATTRIBUTION.md).
